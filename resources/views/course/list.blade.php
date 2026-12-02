@@ -1,22 +1,13 @@
-<!DOCTYPE html>
-<html>
+@extends('layouts.app')
 
-<head>
-    <title>Courses</title>
-</head>
+@section('title', 'Courses')
 
-<body>
-
+@section('content')
     <h1>Courses</h1>
 
-    @if(session('success'))
-        <p>{{ session('success') }}</p>
-    @endif
-
-    <a href="/course/create">Create Course</a>
+    <a href="{{ route('courses.create') }}">Create Course</a>
 
     <table border="1" cellpadding="10">
-
         <thead>
             <tr>
                 <th>ID</th>
@@ -27,56 +18,30 @@
                 <th>Actions</th>
             </tr>
         </thead>
-
         <tbody>
-
             @forelse($courses as $course)
-
                 <tr>
                     <td>{{ $course->id }}</td>
                     <td>{{ $course->name }}</td>
                     <td>{{ $course->description }}</td>
                     <td>{{ $course->duration }}</td>
-                    <td>{{ $course->fee }}</td>
-
+                    <td>{{ number_format($course->fee, 2) }}</td>
                     <td>
-                        <a href="/courses/{{ $course->id }}">
-                            View
-                        </a>
+                        <a href="{{ route('courses.show', $course) }}">View</a>
+                        <a href="{{ route('courses.edit', $course) }}">Edit</a>
 
-                        <a href="/courses/{{ $course->id }}/edit">
-                            Edit
-                        </a>
-
-                        <form
-                            action="/courses/{{ $course->id }}"
-                            method="POST"
-                            style="display:inline"
-                        >
+                        <form action="{{ route('courses.destroy', $course) }}" method="POST" style="display:inline">
                             @csrf
                             @method('DELETE')
-
-                            <button type="submit">
-                                Delete
-                            </button>
+                            <button type="submit">Delete</button>
                         </form>
                     </td>
                 </tr>
-
             @empty
-
                 <tr>
-                    <td colspan="6">
-                        No courses found.
-                    </td>
+                    <td colspan="6">No courses found.</td>
                 </tr>
-
             @endforelse
-
         </tbody>
-
     </table>
-
-</body>
-
-</html>
+@endsection

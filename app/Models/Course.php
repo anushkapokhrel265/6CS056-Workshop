@@ -12,4 +12,11 @@ class Course extends Model
         'duration',
         'fee',
     ];
+
+    protected function casts(): array
+    {
+        return [
+            'fee' => 'decimal:2',
+        ];
+    }
 }
